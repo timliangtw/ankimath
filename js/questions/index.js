@@ -2,6 +2,8 @@
 // 這樣使用者只需要將檔案放入 (如 q008.js)，不需要修改此檔案
 // 限制：檔名必須是 q001, q002... 連續編號
 
+import { RETIRED } from './retired.js';
+
 const VALID_BANKS = new Set(['brother', 'sister']);
 const MAX_CONSECUTIVE_FAILURES = 3; // 允許連續找不到 3 個檔案才停止
 const RETRY_DELAY_MS = 150;
@@ -45,6 +47,13 @@ async function loadQuestions(bank = 'brother') {
     while (index <= maxLimit) {
         // 格式化編號：將 1 轉成 "001"
         const idStr = index.toString().padStart(3, '0');
+
+        // 退役編號（家長後台刪除的題目）：故意留空，跳過且不算漏題
+        if ((RETIRED[questionBank] || []).includes(`q${idStr}`)) {
+            index++;
+            continue;
+        }
+
         const filename = `./${questionBank}/q${idStr}.js`;
 
         const module = await importWithRetry(filename);
