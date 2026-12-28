@@ -2,7 +2,7 @@
 // 編號留空、永遠不重用：loader 跳過這些編號，不算漏題、不跳警告。
 // 格式：{ brother: ['q050'], sister: [] }
 export const RETIRED = {
-    brother: ['q098'],
+    brother: ['q098', 'q100', 'q101', 'q102', 'q103'],
     sister: []
 };
 
