@@ -79,7 +79,7 @@ export function generateProblem(kind,original=false) {
     }
     if(kind==='faces') {
         const labels=original?['甲','乙','丙','丁','戊']:shuffle(['甲','乙','丙','丁','戊']);
-        const [a,b,c,d,e]=labels,options=shuffle([`${a} × 4、${e} × 2`,`${b} × 2、${c} × 2、${d} × 2`,`${b} × 2、${c} × 2、${e} × 2`,`${a} × 2、${b} × 4`]);
+        const [a,b,c,d,e]=labels,options=shuffle([`${a} × 4、${e} × 2`,`${b} × 2、${c} × 2、${d} × 2`,`${b} × 2、${c} × 2、${e} × 2`,`${a} × 2、${d} × 4`]);
         return {kind,labels,answer:`${b} × 2、${c} × 2、${d} × 2`,options,question:'圖卡每格大小相同。哪組六張圖卡可以組成一個長方體？',explanation:[`長方體的相對面大小一樣，所以要有 3 對相同的面。`,`${b} 是 2 × 3，${c} 是 3 × 4，${d} 是 2 × 4。`,'三種面能對應長、寬、高 2、3、4；每種各兩張，剛好六面。']};
     }
     if(kind==='digit-sum') {
